@@ -44,7 +44,8 @@ These results were confirmed on one 402SH with the dedicated kernel installed.
 | FeliCa | Detects another device, dedicated kernel required. Payment not verified |
 | Voice calls, mobile data | Not verified |
 | TV viewing | Not supported |
-| Google apps, root access | Not included (separate installation) |
+| Google apps | Not included (separate installation) |
+| Root access | Installed separately with `addonsu-14.1-arm-signed.zip` (optional) |
 
 ### Installation
 1. Charge the battery to at least 50% and make a full backup.
@@ -56,19 +57,20 @@ These results were confirmed on one 402SH with the dedicated kernel installed.
    ```
 5. Select the ROM file under **Install** and install it. Check that the message `kernel and recovery are NOT written by this zip` appears.
 6. If Google apps are needed, install Open GApps (arm, 7.1, pico) next, without rebooting.
-7. Turn the phone off, then hold Volume Down while turning it on to enter fastboot mode.
-8. Install the dedicated kernel and reboot.
+7. If root access is needed, install `addonsu-14.1-arm-signed.zip` next, without rebooting. After the first start, enable it under **Settings → Developer options → Root access**.
+8. Turn the phone off, then hold Volume Down while turning it on to enter fastboot mode.
+9. Install the dedicated kernel and reboot.
    ```
    fastboot flash boot Nadeshiko-Kernel-402SH-v1.img
    fastboot reboot
    ```
-9. The first start can take more than 10 minutes. If the camera or the sensors do not work, reboot once more.
+10. The first start can take more than 10 minutes. If the camera or the sensors do not work, reboot once more.
 
 ### Precautions
 > [!CAUTION]
 > - Do not write to or erase the `aboot`, `sbl1`, `tz`, `rpm`, `sdi`, `modemst1` or `modemst2` partitions.
 > - Do not write the `boot` partition directly with `dd` or TWRP. This can erase lk2nd and leave the phone unable to start.
-> - Do not install regular Magisk. It can overwrite lk2nd.
+> - Do not install regular Magisk. It can overwrite lk2nd. Use addonsu if root access is needed.
 > - Do not initialize the FeliCa chip. Registered cards cannot be recovered.
 
 > [!NOTE]
@@ -120,7 +122,8 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
 | FeliCa | 다른 기기 감지 확인, 전용 커널 필요. 결제는 미확인 |
 | 음성 통화, 모바일 데이터 | 미확인 |
 | TV 시청 | 지원하지 않음 |
-| Google 앱, 루트 권한 | 포함되지 않음 (별도 설치) |
+| Google 앱 | 포함되지 않음 (별도 설치) |
+| 루트 권한 | `addonsu-14.1-arm-signed.zip`으로 별도 설치 (선택 사항) |
 
 ### 설치 절차
 1. 배터리를 50% 이상 충전하고 전체 백업을 진행합니다.
@@ -132,19 +135,20 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
    ```
 5. **Install**에서 롬 파일을 선택하여 설치합니다. `kernel and recovery are NOT written by this zip` 문구가 표시되는지 확인합니다.
 6. Google 앱이 필요한 경우, 재부팅하지 않고 이어서 Open GApps(arm, 7.1, pico)를 설치합니다.
-7. 전원을 끈 뒤 볼륨 다운 버튼을 누른 채 전원을 켜 fastboot 모드로 진입합니다.
-8. 전용 커널을 설치하고 재부팅합니다.
+7. 루트 권한이 필요한 경우, 재부팅하지 않고 이어서 `addonsu-14.1-arm-signed.zip`을 설치합니다. 첫 부팅 후 **설정 → 개발자 옵션 → 루트 권한**에서 활성화합니다.
+8. 전원을 끈 뒤 볼륨 다운 버튼을 누른 채 전원을 켜 fastboot 모드로 진입합니다.
+9. 전용 커널을 설치하고 재부팅합니다.
    ```
    fastboot flash boot Nadeshiko-Kernel-402SH-v1.img
    fastboot reboot
    ```
-9. 첫 부팅에는 10분 이상 소요될 수 있습니다. 카메라 또는 센서가 동작하지 않는 경우 한 번 더 재부팅합니다.
+10. 첫 부팅에는 10분 이상 소요될 수 있습니다. 카메라 또는 센서가 동작하지 않는 경우 한 번 더 재부팅합니다.
 
 ### 주의 사항
 > [!CAUTION]
 > - `aboot`, `sbl1`, `tz`, `rpm`, `sdi`, `modemst1`, `modemst2` 파티션에 기록하거나 해당 파티션을 삭제하지 마십시오.
 > - `dd` 또는 TWRP로 `boot` 파티션에 직접 기록하지 마십시오. lk2nd가 삭제되어 부팅이 불가능해질 수 있습니다.
-> - 일반 Magisk를 설치하지 마십시오. lk2nd를 덮어쓸 수 있습니다.
+> - 일반 Magisk를 설치하지 마십시오. lk2nd를 덮어쓸 수 있습니다. 루트 권한이 필요한 경우 addonsu를 사용하십시오.
 > - FeliCa 칩을 초기화하지 마십시오. 등록된 카드를 복구할 수 없습니다.
 
 > [!NOTE]
@@ -196,7 +200,8 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
 | FeliCa | 他の端末の検出を確認、専用カーネルが必要。決済は未確認 |
 | 音声通話、モバイルデータ通信 | 未確認 |
 | テレビ視聴 | 非対応 |
-| Google アプリ、root 権限 | 含まれていません（別途インストール） |
+| Google アプリ | 含まれていません（別途インストール） |
+| root 権限 | `addonsu-14.1-arm-signed.zip` により別途インストール（任意） |
 
 ### インストール手順
 1. バッテリーを 50% 以上充電し、全体のバックアップを行います。
@@ -208,19 +213,20 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
    ```
 5. **Install** で ROM ファイルを選択してインストールします。`kernel and recovery are NOT written by this zip` と表示されることを確認します。
 6. Google アプリが必要な場合は、再起動せずに続けて Open GApps（arm、7.1、pico）をインストールします。
-7. 電源を切り、音量下ボタンを押しながら電源を入れ、fastboot モードに入ります。
-8. 専用カーネルをインストールし、再起動します。
+7. root 権限が必要な場合は、再起動せずに続けて `addonsu-14.1-arm-signed.zip` をインストールします。初回起動後、**設定 → 開発者向けオプション → root 権限**で有効にします。
+8. 電源を切り、音量下ボタンを押しながら電源を入れ、fastboot モードに入ります。
+9. 専用カーネルをインストールし、再起動します。
    ```
    fastboot flash boot Nadeshiko-Kernel-402SH-v1.img
    fastboot reboot
    ```
-9. 初回の起動には 10 分以上かかる場合があります。カメラまたはセンサーが動作しない場合は、もう一度再起動します。
+10. 初回の起動には 10 分以上かかる場合があります。カメラまたはセンサーが動作しない場合は、もう一度再起動します。
 
 ### 注意事項
 > [!CAUTION]
 > - `aboot`、`sbl1`、`tz`、`rpm`、`sdi`、`modemst1`、`modemst2` パーティションへの書き込みおよび消去は行わないでください。
 > - `dd` または TWRP による `boot` パーティションへの直接書き込みは行わないでください。lk2nd が消去され、起動できなくなるおそれがあります。
-> - 通常の Magisk はインストールしないでください。lk2nd が上書きされるおそれがあります。
+> - 通常の Magisk はインストールしないでください。lk2nd が上書きされるおそれがあります。root 権限が必要な場合は addonsu を使用してください。
 > - FeliCa チップを初期化しないでください。登録済みのカードは復元できません。
 
 > [!NOTE]
@@ -272,7 +278,8 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
 | FeliCa | 已确认可检测到其他设备，需要专用内核。支付未验证 |
 | 语音通话、移动数据 | 未验证 |
 | 观看电视 | 不支持 |
-| Google 应用、root 权限 | 不包含（需另行安装） |
+| Google 应用 | 不包含（需另行安装） |
+| root 权限 | 使用 `addonsu-14.1-arm-signed.zip` 另行安装（可选） |
 
 ### 安装步骤
 1. 将电池充电至 50% 以上，并进行完整备份。
@@ -284,19 +291,20 @@ Sharp AQUOS CRYSTAL X(402SH, pa26)에 LineageOS 14.1을 설치하기 위한 문�
    ```
 5. 在 **Install** 中选择 ROM 文件并安装。请确认显示 `kernel and recovery are NOT written by this zip`。
 6. 如需 Google 应用，请不要重启，接着安装 Open GApps（arm、7.1、pico）。
-7. 关机后按住音量减键并开机，进入 fastboot 模式。
-8. 安装专用内核并重启。
+7. 如需 root 权限，请不要重启，接着安装 `addonsu-14.1-arm-signed.zip`。首次启动后，在**设置 → 开发者选项 → Root 权限**中启用。
+8. 关机后按住音量减键并开机，进入 fastboot 模式。
+9. 安装专用内核并重启。
    ```
    fastboot flash boot Nadeshiko-Kernel-402SH-v1.img
    fastboot reboot
    ```
-9. 首次启动可能需要 10 分钟以上。如相机或传感器无法工作，请再重启一次。
+10. 首次启动可能需要 10 分钟以上。如相机或传感器无法工作，请再重启一次。
 
 ### 注意事项
 > [!CAUTION]
 > - 请勿写入或清除 `aboot`、`sbl1`、`tz`、`rpm`、`sdi`、`modemst1`、`modemst2` 分区。
 > - 请勿使用 `dd` 或 TWRP 直接写入 `boot` 分区，否则可能清除 lk2nd，导致手机无法启动。
-> - 请勿安装普通版 Magisk，它可能覆盖 lk2nd。
+> - 请勿安装普通版 Magisk，它可能覆盖 lk2nd。如需 root 权限，请使用 addonsu。
 > - 请勿初始化 FeliCa 芯片。已注册的卡片将无法恢复。
 
 > [!NOTE]
